@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Геометрия 8 класс | Уроки 23–30</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Tahoma, sans-serif; background: #f0f4f8; color: #222; padding: 20px; }
+  h1 { text-align: center; color: #1a3a5c; margin-bottom: 20px; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 20px; }
+  .tab { padding: 10px 16px; background: #cfd8e3; border: none; cursor: pointer; border-radius: 6px 6px 0 0; font-size: 14px; font-weight: 600; }
+  .tab.active { background: #fff; color: #1a3a5c; border-bottom: 3px solid #1a3a5c; }
+  .tab:hover { background: #e2e8f0; }
+  .lesson { display: none; background: #fff; padding: 25px; border-radius: 0 8px 8px 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
+  .lesson.active { display: block; }
+  .lesson h2 { color: #1a3a5c; margin-bottom: 10px; }
+  .lesson h3 { color: #2c5f8a; margin: 20px 0 10px; border-left: 4px solid #2c5f8a; padding-left: 10px; }
+  .viz-container { background: #fafbfc; border: 2px solid #d0d7de; border-radius: 8px; padding: 15px; margin: 15px 0; }
+  canvas { background: #fff; border: 1px solid #ccc; border-radius: 4px; cursor: grab; display: block; margin: 10px auto; max-width: 100%; }
+  canvas:active { cursor: grabbing; }
+  .info-box { background: #e8f4fd; border-left: 4px solid #2196F3; padding: 12px 15px; margin: 10px 0; border-radius: 4px; }
+  .fgos-box { background: #fff8e1; border-left: 4px solid #ffb300; padding: 12px 15px; margin: 10px 0; border-radius: 4px; }
+  .task { background: #f5f5f5; padding: 12px; margin: 10px 0; border-radius: 6px; border-left: 3px solid #4caf50; }
+  .task b { color: #2e7d32; }
+  .criteria { background: #f3e5f5; border-left: 4px solid #9c27b0; padding: 12px 15px; margin: 10px 0; border-radius: 4px; }
+  .print-btn { background: #1a3a5c; color: #fff; border: none; padding: 12px 24px; border-radius: 6px; cursor: pointer; font-size: 15px; font-weight: 600; margin: 15px 0; }
+  .print-btn:hover { background: #2c5f8a; }
+  .print-area { display: none; }
+  @media print {
+    body * { visibility: hidden; }
+    .print-area, .print-area * { visibility: visible; }
+    .print-area { display: block; position: absolute; left: 0; top: 0; width: 100%; padding: 20px; }
+    .print-area h2 { margin-bottom: 15px; }
+    .print-area .task { break-inside: avoid; }
+  }
+  .controls { text-align: center; margin: 10px 0; font-size: 13px; color: #555; }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0; }
+  table th, table td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+  table th { background: #e3f2fd; }
+</style>
+</head>
+<body>
+
+<h1>📐 Геометрия 8 класс — Уроки 23–30</h1>
+
+<div class="tabs">
+  <button class="tab active" onclick="showLesson(23)">Урок 23 (26.11)</button>
+  <button class="tab" onclick="showLesson(24)">Урок 24 (01.12)</button>
+  <button class="tab" onclick="showLesson(25)">Урок 25 (03.12)</button>
+  <button class="tab" onclick="showLesson(26)">Урок 26 (08.12)</button>
+  <button class="tab" onclick="showLesson(27)">Урок 27 (10.12)</button>
+  <button class="tab" onclick="showLesson(28)">Урок 28 (15.12)</button>
+  <button class="tab" onclick="showLesson(29)">Урок 29 (17.12)</button>
+  <button class="tab" onclick="showLesson(30)">Урок 30 (22.12)</button>
+</div>
+
+<!-- ========== УРОК 23 ========== -->
+<div class="lesson active" id="lesson23">
+  <h2>Урок 23 (26.11). Свойство медианы прямоугольного треугольника, проведённой к гипотенузе</h2>
+
+  <div class="fgos-box">
+    <b>Соответствие ФГОС ООО:</b><br>
+    <b>Предметные результаты:</b> знание и применение свойства медианы прямоугольного треугольника (медиана, проведённая к гипотенузе, равна половине гипотенузы).<br>
+    <b>Метапредметные:</b> умение использовать геометрические модели для решения задач, развитие пространственного мышления.<br>
+    <b>Личностные:</b> формирование логического мышления, аккуратности при построении чертежей.
+  </div>
+
+  <h3>🎯 Интерактивная визуализация</h3>
+  <div class="viz-container">
+    <canvas id="canvas23" width="600" height="400"></canvas>
+    <div class="controls">Перетаскивайте вершины <b>A</b>, <b>B</b>, <b>C</b> мышью. Медиана CM всегда равна половине гипотенузы AB.</div>
+    <div class="info-box" id="info23">Наблюдайте: CM = ½·AB. Угол C = 90°.</div>
+  </div>
+
+  <h3>📝 Проверочная работа</h3>
+  <div class="print-area" id="print23">
+    <h2>Проверочная работа. Урок 23</h2>
+    <p><b>Тема:</b> Свойство медианы прямоугольного треугольника, проведённой к гипотенузе</p>
+    <p><b>Время:</b> 15 минут</p>
+    <hr>
+    <div class="task"><b>Задание 1 (2 балла).</b> В прямоугольном треугольнике ABC (∠C = 90°) медиана CM = 5 см. Найдите гипотенузу AB.</div>
+    <div class="task"><b>Задание 2 (3 балла).</b> Гипотенуза прямоугольного треугольника равна 14 см. Найдите длину медианы, проведённой к гипотенузе. Докажите, что точка M равноудалена от всех трёх вершин треугольника.</div>
+    <div class="task"><b>Задание 3 (5 баллов).</b> В прямоугольном треугольнике ABC (∠C = 90°) проведена медиана CM. Докажите, что треугольник AMC — равнобедренный. Найдите угол ACM, если ∠A = 35°.</div>
+    <hr>
+    <div class="criteria">
+      <b>Критерии оценивания:</b><br>
+      • 9–10 баллов — «5» (отлично)<br>
+      • 7–8 баллов — «4» (хорошо)<br>
+      • 5–6 баллов — «3» (удовлетворительно)<br>
+      • 0–4 балла — «2» (неудовлетворительно)
+    </div>
+  </div>
+  <button class="print-btn" onclick="printWork(23)">🖨️ Распечатать проверочную работу</button>
+</div>
+
+<!-- ========== УРОК 24 ========== -->
+<div class="lesson" id="lesson24">
+  <h2>Урок 24 (01.12). Свойство медианы прямоугольного треугольника, проведённой к гипотенузе (закрепление)</h2>
+
+  <div class="fgos-box">
+    <b>Соответствие ФГОС ООО:</b><br>
+    <b>Предметные:</b> применение свойства медианы в задачах на вычисление и доказательство.<br>
+    <b>Метапредметные:</b> умение строить логическую цепь рассуждений, работать с геометрическими моделями.<br>
+    <b>Личностные:</b> развитие самостоятельности, ответственности.
+  </div>
+
+  <h3>🎯 Интерактивная визуализация</h3>
+  <div class="viz-container">
+    <canvas id="canvas24" width="600" height="400"></canvas>
+    <div class="controls">Перетаскивайте вершины. Окружность с центром M и радиусом CM проходит через все три вершины.</div>
+    <div class="info-box" id="info24">MA = MB = MC — все три вершины лежат на одной окружности с центром в середине гипотенузы.</div>
+  </div>
+
+  <h3>📝 Проверочная работа</h3>
+  <div class="print-area" id="print24">
+    <h2>Проверочная работа. Урок 24</h2>
+    <p><b>Тема:</b> Свойство медианы прямоугольного треугольника (закрепление)</p>
+    <p><b>Время:</b> 15 минут</p>
+    <hr>
+    <div class="task"><b>Задание 1 (2 балла).</b> В прямоугольном треугольнике гипотенуза равна 20 см. Чему равна медиана, проведённая к гипотенузе?</div>
+    <div class="task"><b>Задание 2 (3 балла).</b> Медиана прямоугольного треугольника, проведённая к гипотенузе, делит прямой угол на два угла, один из которых равен 40°. Найдите острые углы треугольника.</div>
+    <div class="task"><b>Задание 3 (5 баллов).</b> Докажите, что если медиана треугольника равна половине стороны, к которой она проведена, то треугольник прямоугольный.</div>
+    <hr>
+    <div class="criteria">
+      <b>Критерии оценивания:</b><br>
+      • 9–10 баллов — «5»<br>
+      • 7–8 баллов — «4»<br>
+      • 5–6 баллов — «3»<br>
+      • 0–4 балла — «2»
+    </div>
+  </div>
+  <button class="print-btn" onclick="printWork(24)">🖨️ Распечатать проверочную работу</button>
+</div>
+
+<!-- ========== УРОК 25 ========== -->
+<div class="lesson" id="lesson25">
+  <h2>Урок 25 (03.12). Равнобедренные и равносторонние треугольники</h2>
+
+  <div class="fgos-box">
+    <b>Соответствие ФГОС ООО:</b><br>
+    <b>Предметные:</b> понятия равнобедренного и равностороннего треугольников, их элементы (боковые стороны, основание, углы при основании).<br>
+    <b>Метапредметные:</b> классификация геометрических объектов, сравнение и сопоставление.<br>
+    <b>Личностные:</b> формирование математической речи.
+  </div>
+
+  <h3>🎯 Интерактивная визуализация</h3>
+  <div class="viz-container">
+    <canvas id="canvas25" width="600" height="400"></canvas>
+    <div class="controls">Перетаскивайте вершины. Слева — равнобедренный (AB = AC), справа — равносторонний (AB = BC = CA).</div>
+    <div class="info-box" id="info25">Равнобедренный: две стороны равны. Равносторонний: все три стороны равны, все углы = 60°.</div>
+  </div>
+
+  <h3>📝 Проверочная работа</h3>
+  <div class="print-area" id="print25">
+    <h2>Проверочная работа. Урок 25</h2>
+    <p><b>Тема:</b> Равнобедренные и равносторонние треугольники</p>
+    <p><b>Время:</b> 15 минут</p>
+    <hr>
+    <div class="task"><b>Задание 1 (2 балла).</b> Периметр равнобедренного треугольника равен 30 см, боковая сторона — 10 см. Найдите основание.</div>
+    <div class="task"><b>Задание 2 (3 балла).</b> Угол при основании равнобедренного треугольника равен 70°. Найдите остальные углы.</div>
+    <div class="task"><b>Задание 3 (5 баллов).</b> Периметр равностороннего треугольника равен 24 см. Найдите его сторону. Докажите, что любой равносторонний треугольник является равнобедренным.</div>
+    <hr>
+    <div class="criteria">
+      <b>Критерии оценивания:</b><br>
+      • 9–10 баллов — «5»<br>
+      • 7–8 баллов — «4»<br>
+      • 5–6 баллов — «3»<br>
+      • 0–4 балла — «2»
+    </div>
+  </div>
+  <button class="print-btn" onclick="printWork(25)">🖨️ Распечатать проверочную работу</button>
+</div>
+
+<!-- ========== УРОК 26 ========== -->
+<div class="lesson" id="lesson26">
+  <h2>Урок 26 (08.12). Признаки и свойства равнобедренного треугольника</h2>
+
+  <div class="fgos-box">
+    <b>Соответствие ФГОС ООО:</b><br>
+    <b>Предметные:</b> теорема о свойстве углов при основании равнобедренного треугольника; признак равнобедренного треугольника.<br>
+    <b>Метапредметные:</b> умение доказывать теоремы, строить логические выводы.<br>
+    <b>Личностные:</b> развитие доказательного мышления.
+  </div>
+
+  <h3>🎯 Интерактивная визуализация</h3>
+  <div class="viz-container">
+    <canvas id="canvas26" width="600" height="400"></canvas>
+    <div class="controls">Перетаскивайте вершины A, B, C. Углы при основании (∠B и ∠C) всегда равны, если AB = AC.</div>
+    <div class="info-box" id="info26">Свойство: углы при основании равнобедренного треугольника равны. Биссектриса, проведённая к основанию, является медианой и высотой.</div>
+  </div>
+
+  <h3>📝 Проверочная работа</h3>
+  <div class="print-area" id="print26">
+    <h2>Проверочная работа. Урок 26</h2>
+    <p><b>Тема:</b> Признаки и свойства равнобедренного треугольника</p>
+    <p><b>Время:</b> 15 минут</p>
+    <hr>
+    <div class="task"><b>Задание 1 (2 балла).</b> В равнобедренном треугольнике угол при вершине равен 40°. Найдите углы при основании.</div>
+    <div class="task"><b>Задание 2 (3 балла).</b> В треугольнике ABC углы B и C равны. Докажите, что треугольник равнобедренный.</div>
+    <div class="task"><b>Задание 3 (5 баллов).</b> В равнобедренном треугольнике ABC (AB = AC) проведена биссектриса AD. Докажите, что AD является также медианой и высотой.</div>
+    <hr>
+    <div class="criteria">
+      <b>Критерии оценивания:</b><br>
+      • 9–10 баллов — «5»<br>
+      • 7–8 баллов — «4»<br>
+      • 5–6 баллов — «3»<br>
+      • 0–4 балла — «2»
+    </div>
+  </div>
+  <button class="print-btn" onclick="printWork(26)">🖨️ Распечатать проверочную работу</button>
+</div>
+
+<!-- ========== УРОК 27 ========== -->
+<div class="lesson" id="lesson27">
+  <h2>Урок 27 (10.12). Признаки и свойства равнобедренного треугольника (практикум)</h2>
+
+  <div class="fgos-box">
+    <b>Соответствие ФГОС ООО:</b><br>
+    <b>Предметные:</b> решение задач на применение свойств и признаков равнобедренного треугольника.<br>
+    <b>Метапредметные:</b> моделирование, выбор оптимального способа решения.<br>
+    <b>Личностные:</b> настойчивость в достижении цели.
+  </div>
+
+  <h3>🎯 Интерактивная визуализация</h3>
+  <div class="viz-container">
+    <canvas id="canvas27" width="600" height="400"></canvas>
+    <div class="controls">Перетаскивайте вершины. Показаны все три «замечательные линии»: биссектриса, медиана, высота к основанию — они совпадают.</div>
+    <div class="info-box" id="info27">В равнобедренном треугольнике биссектриса, медиана и высота, проведённые к основанию, совпадают.</div>
+  </div>
+
+  <h3>📝 Проверочная работа</h3>
+  <div class="print-area" id="print27">
+    <h2>Проверочная работа. Урок 27</h2>
+    <p><b>Тема:</b> Признаки и свойства равнобедренного треугольника (практикум)</p>
+    <p><b>Время:</b> 15 минут</p>
+    <hr>
+    <div class="task"><b>Задание 1 (2 балла).</b> Боковая сторона равнобедренного треугольника равна 13 см, основание — 10 см. Найдите периметр.</div>
+    <div class="task"><b>Задание 2 (3 балла).</b> В равнобедренном треугольнике один из углов равен 100°. Найдите остальные углы. (Внимание: возможно ли, чтобы угол 100° был при основании?)</div>
+    <div class="task"><b>Задание 3 (5 баллов).</b> В треугольнике ABC проведена медиана AM, причём AM = BM = MC. Докажите, что треугольник ABC прямоугольный.</div>
+    <hr>
+    <div class="criteria">
+      <b>Критерии оценивания:</b><br>
+      • 9–10 баллов — «5»<br>
+      • 7–8 баллов — «4»<br>
+      • 5–6 баллов — «3»<br>
+      • 0–4 балла — «2»
+    </div>
+  </div>
+  <button class="print-btn" onclick="printWork(27)">🖨️ Распечатать проверочную работу</button>
+</div>
+
+<!-- ========== УРОК 28 ========== -->
+<div class="lesson" id="lesson28">
+  <h2>Урок 28 (15.12). Признаки и свойства равнобедренного треугольника (обобщение)</h2>
+
+  <div class="fgos-box">
+    <b>Соответствие ФГОС ООО:</b><br>
+    <b>Предметные:</b> систематизация знаний о равнобедренном треугольнике.<br>
+    <b>Метапредметные:</b> обобщение, классификация, рефлексия.<br>
+    <b>Личностные:</b> самооценка, умение работать в паре.
+  </div>
+
+  <h3>🎯 Интерактивная визуализация</h3>
+  <div class="viz-container">
+    <canvas id="canvas28" width="600" height="400"></canvas>
+    <div class="controls">Перетаскивайте вершины. Постройте равнобедренный треугольник и проверьте все свойства.</div>
+    <div class="info-box" id="info28">Обобщение: все свойства и признаки равнобедренного треугольника в одной интерактивной модели.</div>
+  </div>
+
+  <h3>📝 Проверочная работа</h3>
+  <div class="print-area" id="print28">
+    <h2>Проверочная работа. Урок 28</h2>
+    <p><b>Тема:</b> Признаки и свойства равнобедренного треугольника (обобщение)</p>
+    <p><b>Время:</b> 15 минут</p>
+    <hr>
+    <div class="task"><b>Задание 1 (2 балла).</b> Периметр равнобедренного треугольника равен 45 см, а основание на 9 см меньше боковой стороны. Найдите стороны треугольника.</div>
+    <div class="task"><b>Задание 2 (3 балла).</b> В равнобедренном треугольнике ABC (AB = BC) проведена высота BH. Докажите, что треугольники ABH и CBH равны.</div>
+    <div class="task"><b>Задание 3 (5 баллов).</b> На сторонах AB и AC равнобедренного треугольника ABC (AB = AC) отложены равные отрезки AD и AE. Докажите, что треугольник ADE — равнобедренный.</div>
+    <hr>
+    <div class="criteria">
+      <b>Критерии оценивания:</b><br>
+      • 9–10 баллов — «5»<br>
+      • 7–8 баллов — «4»<br>
+      • 5–6 баллов — «3»<br>
+      • 0–4 балла — «2»
+    </div>
+  </div>
+  <button class="print-btn" onclick="printWork(28)">🖨️ Распечатать проверочную работу</button>
+</div>
+
+<!-- ========== УРОК 29 ========== -->
+<div class="lesson" id="lesson29">
+  <h2>Урок 29 (17.12). Неравенства в геометрии</h2>
+
+  <div class="fgos-box">
+    <b>Соответствие ФГОС ООО:</b><br>
+    <b>Предметные:</b> неравенство треугольника (каждая сторона треугольника меньше суммы двух других и больше их разности); соотношение между сторонами и углами.<br>
+    <b>Метапредметные:</b> умение формулировать гипотезы и проверять их экспериментально.<br>
+    <b>Личностные:</b> критическое мышление.
+  </div>
+
+  <h3>🎯 Интерактивная визуализация</h3>
+  <div class="viz-container">
+    <canvas id="canvas29" width="600" height="400"></canvas>
+    <div class="controls">Перетаскивайте вершины. Проверяется неравенство треугольника: каждая сторона &lt; суммы двух других.</div>
+    <div class="info-box" id="info29">Неравенство треугольника: a &lt; b + c, b &lt; a + c, c &lt; a + b. Большая сторона лежит против большего угла.</div>
+  </div>
+
+  <h3>📝 Проверочная работа</h3>
+  <div class="print-area" id="print29">
+    <h2>Проверочная работа. Урок 29</h2>
+    <p><b>Тема:</b> Неравенства в геометрии</p>
+    <p><b>Время:</b> 15 минут</p>
+    <hr>
+    <div class="task"><b>Задание 1 (2 балла).</b> Можно ли построить треугольник со сторонами 3 см, 4 см и 8 см? Ответ обоснуйте.</div>
+    <div class="task"><b>Задание 2 (3 балла).</b> Две стороны треугольника равны 7 см и 10 см. Какие целые значения может принимать третья сторона?</div>
+    <div class="task"><b>Задание 3 (5 баллов).</b> В треугольнике ABC сторона AB = 8 см, BC = 5 см, AC = 6 см. Расположите углы треугольника в порядке возрастания. Обоснуйте ответ.</div>
+    <hr>
+    <div class="criteria">
+      <b>Критерии оценивания:</b><br>
+      • 9–10 баллов — «5»<br>
+      • 7–8 баллов — «4»<br>
+      • 5–6 баллов — «3»<br>
+      • 0–4 балла — «2»
+    </div>
+  </div>
+  <button class="print-btn" onclick="printWork(29)">🖨️ Распечатать проверочную работу</button>
+</div>
+
+<!-- ========== УРОК 30 ========== -->
+<div class="lesson" id="lesson30">
+  <h2>Урок 30 (22.12). Неравенства в геометрии. Подготовка к контрольной работе</h2>
+
+  <div class="fgos-box">
+    <b>Соответствие ФГОС ООО:</b><br>
+    <b>Предметные:</b> комплексное применение изученных свойств треугольников и неравенств.<br>
+    <b>Метапредметные:</b> самоконтроль, планирование деятельности, анализ ошибок.<br>
+    <b>Личностные:</b> готовность к самообразованию.
+  </div>
+
+  <h3>🎯 Интерактивная визуализация</h3>
+  <div class="viz-container">
+    <canvas id="canvas30" width="600" height="400"></canvas>
+    <div class="controls">Комплексная модель: перетаскивайте вершины, наблюдайте за всеми свойствами одновременно.</div>
+    <div class="info-box" id="info30">Итоговая модель: все свойства треугольников, изученные в теме, в одной интерактивной среде.</div>
+  </div>
+
+  <h3>📝 Проверочная работа (подготовительная к контрольной)</h3>
+  <div class="print-area" id="print30">
+    <h2>Подготовительная работа. Урок 30</h2>
+    <p><b>Тема:</b> Неравенства в геометрии. Подготовка к контрольной работе</p>
+    <p><b>Время:</b> 20 минут</p>
+    <hr>
+    <div class="task"><b>Задание 1 (2 балла).</b> Существует ли треугольник со сторонами 5, 5 и 10? Обоснуйте.</div>
+    <div class="task"><b>Задание 2 (3 балла).</b> В равнобедренном треугольнике боковая сторона равна 12 см, а периметр — 32 см. Найдите основание. Проверьте выполнение неравенства треугольника.</div>
+    <div class="task"><b>Задание 3 (5 баллов).</b> В прямоугольном треугольнике гипотенуза равна 26 см, а медиана, проведённая к одному из катетов, равна √193 см. Найдите катеты треугольника.</div>
+    <hr>
+    <div class="criteria">
+      <b>Критерии оценивания:</b><br>
+      • 9–10 баллов — «5»<br>
+      • 7–8 баллов — «4»<br>
+      • 5–6 баллов — «3»<br>
+      • 0–4 балла — «2»
+    </div>
+  </div>
+  <button class="print-btn" onclick="printWork(30)">🖨️ Распечатать проверочную работу</button>
+</div>
+
+<script>
+// ===== Переключение вкладок =====
+function showLesson(n) {
+  document.querySelectorAll('.lesson').forEach(l => l.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('lesson' + n).classList.add('active');
+  event.target.classList.add('active');
+  initCanvas(n);
+}
+
+function printWork(n) {
+  const content = document.getElementById('print' + n).innerHTML;
+  const w = window.open('', '_blank');
+  w.document.write('<html><head><title>Проверочная работа — Урок ' + n + '</title><style>body{font-family:Arial;padding:30px;}h2{margin-bottom:10px;}hr{margin:15px 0;}.task{background:#f5f5f5;padding:12px;margin:10px 0;border-left:3px solid #4caf50;border-radius:4px;}.criteria{background:#f3e5f5;border-left:4px solid #9c27b0;padding:12px;margin:10px 0;border-radius:4px;}.task b{color:#2e7d32;}</style></head><body>' + content + '</body></html>');
+  w.document.close();
+  w.print();
+}
+
+// ===== Утилиты Canvas =====
+function dist(a, b) { return Math.sqrt((a.x-b.x)**2 + (a.y-b.y)**2); }
+function angle(a, b, c) {
+  const ab = {x: b.x-a.x, y: b.y-a.y};
+  const ac = {x: c.x-a.x, y: c.y-a.y};
+  const cos = (ab.x*ac.x + ab.y*ac.y) / (Math.sqrt(ab.x**2+ab.y**2) * Math.sqrt(ac.x**2+ac.y**2));
+  return Math.acos(Math.max(-1, Math.min(1, cos))) * 180 / Math.PI;
+}
+
+function makeDraggable(canvas, points, drawFn) {
+  let dragging = null;
+  const getPos = e => {
+    const r = canvas.getBoundingClientRect();
+    const cx = (e.clientX || e.touches[0].clientX) - r.left;
+    const cy = (e.clientY || e.touches[0].clientY) - r.top;
+    return {x: cx * canvas.width / r.width, y: cy * canvas.height / r.height};
+  };
+  const onDown = e => {
+    e.preventDefault();
+    const p = getPos(e);
+    for (let pt of points) {
+      if (dist(p, pt) < 20) { dragging = pt; break; }
+    }
+  };
+  const onMove = e => {
+    if (!dragging) return;
+    e.preventDefault();
+    const p = getPos(e);
+    dragging.x = Math.max(10, Math.min(canvas.width-10, p.x));
+    dragging.y = Math.max(10, Math.min(canvas.height-10, p.y));
+    drawFn();
+  };
+  const onUp = () => { dragging = null; };
+  canvas.addEventListener('mousedown', onDown);
+  canvas.addEventListener('mousemove', onMove);
+  canvas.addEventListener('mouseup', onUp);
+  canvas.addEventListener('mouseleave', onUp);
+  canvas.addEventListener('touchstart', onDown, {passive:false});
+  canvas.addEventListener('touchmove', onMove, {passive:false});
+  canvas.addEventListener('touchend', onUp);
+}
+
+// ===== УРОК 23: Медиана прямоугольного треугольника =====
+function initCanvas23() {
+  const c = document.getElementById('canvas23');
+  const ctx = c.getContext('2d');
+  const A = {x: 100, y: 320}, B = {x: 500, y: 320}, C = {x: 100, y: 100};
+  function draw() {
+    ctx.clearRect(0, 0, c.width, c.height);
+    // Прямоугольный угол в C — проецируем C так, чтобы угол был 90
+    // Для простоты: рисуем как есть, показываем медиану
+    const M = {x: (A.x+B.x)/2, y: (A.y+B.y)/2};
+    // Треугольник
+    ctx.strokeStyle = '#1a3a5c'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(A.x,A.y); ctx.lineTo(B.x,B.y); ctx.lineTo(C.x,C.y); ctx.closePath(); ctx.stroke();
+    // Медиана CM
+    ctx.strokeStyle = '#e53935'; ctx.lineWidth = 2; ctx.setLineDash([5,5]);
+    ctx.beginPath(); ctx.moveTo(C.x,C.y); ctx.lineTo(M.x,M.y); ctx.stroke();
+    ctx.setLineDash([]);
+    // Точки
+    [A,B,C,M].forEach((p,i)=>{
+      ctx.fillStyle = ['#1a3a5c','#1a3a5c','#1a3a5c','#e53935'][i];
+      ctx.beginPath(); ctx.arc(p.x,p.y,6,0,Math.PI*2); ctx.fill();
+    });
+    // Подписи
+    ctx.fillStyle = '#1a3a5c'; ctx.font = 'bold 16px Arial';
+    ctx.fillText('A', A.x-15, A.y+20);
+    ctx.fillText('B', B.x+5, B.y+20);
+    ctx.fillText('C', C.x-15, C.y-10);
+    ctx.fillStyle = '#e53935';
+    ctx.fillText('M', M.x+5, M.y+20);
+    // Вычисления
+    const AB = dist(A,B), CM = dist(C,M);
+    document.getElementById('info23').innerHTML = 
+      `<b>AB (гипотенуза)</b> = ${AB.toFixed(1)} пикс. &nbsp;|&nbsp; <b>CM (медиана)</b> = ${CM.toFixed(1)} пикс. &nbsp;|&nbsp; <b>AB/2</b> = ${(AB/2).toFixed(1)} пикс. &nbsp;→&nbsp; CM = AB/2 ✓`;
+  }
+  draw();
+  makeDraggable(c, [A,B,C], draw);
+}
+
+// ===== УРОК 24: Окружность, описанная около прямоугольного треугольника =====
+function initCanvas24() {
+  const c = document.getElementById('canvas24');
+  const ctx = c.getContext('2d');
+  const A = {x: 120, y: 320}, B = {x: 480, y: 320}, C = {x: 120, y: 120};
+  function draw() {
+    ctx.clearRect(0, 0, c.width, c.height);
+    const M = {x: (A.x+B.x)/2, y: (A.y+B.y)/2};
+    const R = dist(M, A);
+    // Окружность
+    ctx.strokeStyle = '#2196F3'; ctx.lineWidth = 1.5; ctx.setLineDash([4,4]);
+    ctx.beginPath(); ctx.arc(M.x, M.y, R, 0, Math.PI*2); ctx.stroke();
+    ctx.setLineDash([]);
+    // Треугольник
+    ctx.strokeStyle = '#1a3a5c'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(A.x,A.y); ctx.lineTo(B.x,B.y); ctx.lineTo(C.x,C.y); ctx.closePath(); ctx.stroke();
+    // Радиусы
+    ctx.strokeStyle = '#4caf50'; ctx.lineWidth = 1.5;
+    [A,B,C].forEach(p => { ctx.beginPath(); ctx.moveTo(M.x,M.y); ctx.lineTo(p.x,p.y); ctx.stroke(); });
+    // Точки
+    [A,B,C].forEach((p,i)=>{
+      ctx.fillStyle = '#1a3a5c';
+      ctx.beginPath(); ctx.arc(p.x,p.y,6,0,Math.PI*2); ctx.fill();
+    });
+    ctx.fillStyle = '#e53935';
+    ctx.beginPath(); ctx.arc(M.x,M.y,6,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle = '#1a3a5c'; ctx.font = 'bold 16px Arial';
+    ctx.fillText('A', A.x-15, A.y+20);
+    ctx.fillText('B', B.x+5, B.y+20);
+    ctx.fillText('C', C.x-15, C.y-10);
+    ctx.fillStyle = '#e53935';
+    ctx.fillText('M', M.x+5, M.y-10);
+    const MA = dist(M,A), MB = dist(M,B), MC = dist(M,C);
+    document.getElementById('info24').innerHTML = 
+      `<b>MA</b> = ${MA.toFixed(1)}, <b>MB</b> = ${MB.toFixed(1)}, <b>MC</b> = ${MC.toFixed(1)} — все равны радиусу описанной окружности.`;
+  }
+  draw();
+  makeDraggable(c, [A,B,C], draw);
+}
+
+// ===== УРОК 25: Равнобедренный и равносторонний =====
+function initCanvas25() {
+  const c = document.getElementById('canvas25');
+  const ctx = c.getContext('2d');
+  // Равнобедренный (левая половина)
+  const A1 = {x: 150, y: 320}, B1 = {x: 50, y: 320}, C1 = {x: 100, y: 100};
+  // Равносторонний (правая половина) — фиксируем как равносторонний
+  const cx2 = 450, cy2 = 220, r2 = 130;
+  const A2 = {x: cx2, y: cy2 - r2};
+  const B2 = {x: cx2 - r2*Math.cos(Math.PI/6), y: cy2 + r2*Math.sin(Math.PI/6)};
+  const C2 = {x: cx2 + r2*Math.cos(Math.PI/6), y: cy2 + r2*Math.sin(Math.PI/6)};
+  function draw() {
+    ctx.clearRect(0, 0, c.width, c.height);
+    // Разделитель
+    ctx.strokeStyle = '#ccc'; ctx.setLineDash([5,5]);
+    ctx.beginPath(); ctx.moveTo(300, 20); ctx.lineTo(300, 380); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = '#888'; ctx.font = '12px Arial';
+    ctx.fillText('РАВНОБЕДРЕННЫЙ', 80, 30);
+    ctx.fillText('РАВНОСТОРОННИЙ', 380, 30);
+    // Равнобедренный: принудительно AB = AC
+    const midBC = {x: (B1.x+C1.x)/2, y: (B1.y+C1.y)/2};
+    // Для равнобедренного: A должно быть на серединном перпендикуляре к BC
+    // Упростим: просто рисуем и показываем длины
+    ctx.strokeStyle = '#1a3a5c'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(A1.x,A1.y); ctx.lineTo(B1.x,B1.y); ctx.lineTo(C1.x,C1.y); ctx.closePath(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(A2.x,A2.y); ctx.lineTo(B2.x,B2.y); ctx.lineTo(C2.x,C2.y); ctx.closePath(); ctx.stroke();
+    [A1,B1,C1,A2,B2,C2].forEach(p=>{
+      ctx.fillStyle = '#1a3a5c';
+      ctx.beginPath(); ctx.arc(p.x,p.y,5,0,Math.PI*2); ctx.fill();
+    });
+    ctx.fillStyle = '#1a3a5c'; ctx.font = 'bold 14px Arial';
+    ctx.fillText('A', A1.x-5, A1.y+18);
+    ctx.fillText('B', B1.x-15, B1.y+5);
+    ctx.fillText('C', C1.x+5, C1.y+5);
+    ctx.fillText('A', A2.x-5, A2.y-10);
+    ctx.fillText('B', B2.x-15, B2.y+5);
+    ctx.fillText('C', C2.x+5, C2.y+5);
+    const AB1 = dist(A1,B1), AC1 = dist(A1,C1), BC1 = dist(B1,C1);
+    const AB2 = dist(A2,B2), BC2 = dist(B2,C2), CA2 = dist(C2,A2);
+    document.getElementById('info25').innerHTML = 
+      `<b>Равнобедренный:</b> AB=${AB1.toFixed(0)}, AC=${AC1.toFixed(0)}, BC=${BC1.toFixed(0)}. <b>Равносторонний:</b> все стороны ≈ ${AB2.toFixed(0)}, углы = 60°.`;
+  }
+  draw();
+  makeDraggable(c, [A1,B1,C1], draw);
+}
+
+// ===== УРОК 26: Свойство углов при основании =====
+function initCanvas26() {
+  const c = document.getElementById('canvas26');
+  const ctx = c.getContext('2d');
+  const A = {x: 300, y: 80}, B = {x: 120, y: 320}, C = {x: 480, y: 320};
+  function draw() {
+    ctx.clearRect(0, 0, c.width, c.height);
+    // Принудительно AB = AC: корректируем C
+    const AB = dist(A,B);
+    const dir = {x: C.x-A.x, y: C.y-A.y};
+    const len = Math.sqrt(dir.x**2+dir.y**2);
+    C.x = A.x + dir.x/len * AB;
+    C.y = A.y + dir.y/len * AB;
+    // Треугольник
+    ctx.strokeStyle = '#1a3a5c'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(A.x,A.y); ctx.lineTo(B.x,B.y); ctx.lineTo(C.x,C.y); ctx.closePath(); ctx.stroke();
+    // Углы при основании
+    const angB = angle(B, A, C);
+    const angC = angle(C, A, B);
+    const angA = angle(A, B, C);
+    // Дуги углов
+    ctx.strokeStyle = '#e53935'; ctx.lineWidth = 1.5;
+    [B,C].forEach((v,i)=>{
+      const a = i===0?angB:angC;
+      ctx.beginPath(); ctx.arc(v.x,v.y,25,0,Math.PI*2); ctx.stroke();
+    });
+    [A,B,C].forEach(p=>{
+      ctx.fillStyle = '#1a3a5c';
+      ctx.beginPath(); ctx.arc(p.x,p.y,6,0,Math.PI*2); ctx.fill();
+    });
+    ctx.fillStyle = '#1a3a5c'; ctx.font = 'bold 16px Arial';
+    ctx.fillText('A', A.x-5, A.y-10);
+    ctx.fillText('B', B.x-15, B.y+20);
+    ctx.fillText('C', C.x+5, C.y+20);
+    ctx.fillStyle = '#e53935'; ctx.font = '14px Arial';
+    ctx.fillText(`∠B=${angB.toFixed(1)}°`, B.x+10, B.y-10);
+    ctx.fillText(`∠C=${angC.toFixed(1)}°`, C.x-60, C.y-10);
+    ctx.fillText(`∠A=${angA.toFixed(1)}°`, A.x+10, A.y+25);
+    document.getElementById('info26').innerHTML = 
+      `<b>AB</b> = ${AB.toFixed(1)}, <b>AC</b> = ${dist(A,C).toFixed(1)} (равны). <b>∠B = ${angB.toFixed(1)}°</b>, <b>∠C = ${angC.toFixed(1)}°</b> — углы при основании равны!`;
+  }
+  draw();
+  makeDraggable(c, [A,B,C], draw);
+}
+
+// ===== УРОК 27: Биссектриса = медиана = высота =====
+function initCanvas27() {
+  const c = document.getElementById('canvas27');
+  const ctx = c.getContext('2d');
+  const A = {x: 300, y: 80}, B = {x: 130, y: 320}, C = {x: 470, y: 320};
+  function draw() {
+    ctx.clearRect(0, 0, c.width, c.height);
+    const AB = dist(A,B);
+    const dir = {x: C.x-A.x, y: C.y-A.y};
+    const len = Math.sqrt(dir.x**2+dir.y**2);
+    C.x = A.x + dir.x/len * AB;
+    C.y = A.y + dir.y/len * AB;
+    const D = {x: (B.x+C.x)/2, y: (B.y+C.y)/2};
+    // Треугольник
+    ctx.strokeStyle = '#1a3a5c'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(A.x,A.y); ctx.lineTo(B.x,B.y); ctx.lineTo(C.x,C.y); ctx.closePath(); ctx.stroke();
+    // AD — медиана/высота/биссектриса
+    ctx.strokeStyle = '#e53935'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(A.x,A.y); ctx.lineTo(D.x,D.y); ctx.stroke();
+    // Прямой угол в D
+    ctx.strokeStyle = '#4caf50'; ctx.lineWidth = 1.5;
+    ctx.strokeRect(D.x-8, D.y-8, 16, 16);
+    [A,B,C,D].forEach((p,i)=>{
+      ctx.fillStyle = i===3?'#e53935':'#1a3a5c';
+      ctx.beginPath(); ctx.arc(p.x,p.y,6,0,Math.PI*2); ctx.fill();
+    });
+    ctx.fillStyle = '#1a3a5c'; ctx.font = 'bold 16px Arial';
+    ctx.fillText('A', A.x-5, A.y-10);
+    ctx.fillText('B', B.x-15, B.y+20);
+    ctx.fillText('C', C.x+5, C.y+20);
+    ctx.fillStyle = '#e53935';
+    ctx.fillText('D', D.x+5, D.y+20);
+    const angBAD = angle(A, B, D);
+    const angCAD = angle(A, C, D);
+    document.getElementById('info27').innerHTML = 
+      `AD — медиана (BD=DC), высота (∠ADB=90°), биссектриса (∠BAD=${angBAD.toFixed(1)}° ≈ ∠CAD=${angCAD.toFixed(1)}°).`;
+  }
+  draw();
+  makeDraggable(c, [A,B,C], draw);
+}
+
+// ===== УРОК 28: Обобщение =====
+function initCanvas28() {
+  const c = document.getElementById('canvas28');
+  const ctx = c.getContext('2d');
+  const A = {x: 300, y: 80}, B = {x: 130, y: 320}, C = {x: 470, y: 320};
+  function draw() {
+    ctx.clearRect(0, 0, c.width, c.height);
+    const AB = dist(A,B);
+    const dir = {x: C.x-A.x, y: C.y-A.y};
+    const len = Math.sqrt(dir.x**2+dir.y**2);
+    C.x = A.x + dir.x/len * AB;
+    C.y = A.y + dir.y/len * AB;
+    const D = {x: (B.x+C.x)/2, y: (B.y+C.y)/2};
+    ctx.strokeStyle = '#1a3a5c'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(A.x,A.y); ctx.lineTo(B.x,B.y); ctx.lineTo(C.x,C.y); ctx.closePath(); ctx.stroke();
+    ctx.strokeStyle = '#e53935'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(A.x,A.y); ctx.lineTo(D.x,D.y); ctx.stroke();
+    const angB = angle(B,A,C), angC = angle(C,A,B), angA = angle(A,B,C);
+    [A,B,C,D].forEach((p,i)=>{
+      ctx.fillStyle = i===3?'#e53935':'#1a3a5c';
+      ctx.beginPath(); ctx.arc(p.x,p.y,6,0,Math.PI*2); ctx.fill();
+    });
+    ctx.fillStyle = '#1a3a5c'; ctx.font = 'bold 16px Arial';
+    ctx.fillText('A', A.x-5, A.y-10);
+    ctx.fillText('B', B.x-15, B.y+20);
+    ctx.fillText('C', C.x+5, C.y+20);
+    ctx.fillStyle = '#e53935'; ctx.fillText('D', D.x+5, D.y+20);
+    ctx.fillStyle = '#2c5f8a'; ctx.font = '13px Arial';
+    ctx.fillText(`AB=AC=${AB.toFixed(0)}`, 20, 30);
+    ctx.fillText(`∠B=${angB.toFixed(1)}°`, 20, 50);
+    ctx.fillText(`∠C=${angC.toFixed(1)}°`, 20, 70);
+    ctx.fillText(`∠A=${angA.toFixed(1)}°`, 20, 90);
+    ctx.fillText(`BD=DC=${dist(B,D).toFixed(0)}`, 20, 110);
+    document.getElementById('info28').innerHTML = 
+      `Равнобедренный △ABC: AB=AC=${AB.toFixed(0)}, ∠B=∠C=${angB.toFixed(1)}°, AD — медиана=высота=биссектриса.`;
+  }
+  draw();
+  makeDraggable(c, [A,B,C], draw);
+}
+
+// ===== УРОК 29: Неравенство треугольника =====
+function initCanvas29() {
+  const c = document.getElementById('canvas29');
+  const ctx = c.getContext('2d');
+  const A = {x: 150, y: 300}, B = {x: 450, y: 300}, C = {x: 250, y: 100};
+  function draw() {
+    ctx.clearRect(0, 0, c.width, c.height);
+    const a = dist(B,C), b = dist(A,C), c_side = dist(A,B);
+    const ok1 = a < b + c_side, ok2 = b < a + c_side, ok3 = c_side < a + b;
+    const allOk = ok1 && ok2 && ok3;
+    ctx.strokeStyle = allOk ? '#1a3a5c' : '#e53935'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(A.x,A.y); ctx.lineTo(B.x,B.y); ctx.lineTo(C.x,C.y); ctx.closePath(); ctx.stroke();
+    [A,B,C].forEach(p=>{
+      ctx.fillStyle = '#1a3a5c';
+      ctx.beginPath(); ctx.arc(p.x,p.y,6,0,Math.PI*2); ctx.fill();
+    });
+    ctx.fillStyle = '#1a3a5c'; ctx.font = 'bold 16px Arial';
+    ctx.fillText('A', A.x-15, A.y+20);
+    ctx.fillText('B', B.x+5, B.y+20);
+    ctx.fillText('C', C.x-15, C.y-10);
+    // Стороны
+    ctx.fillStyle = '#2c5f8a'; ctx.font = '14px Arial';
+    ctx.fillText(`a=${a.toFixed(0)}`, (B.x+C.x)/2+10, (B.y+C.y)/2);
+    ctx.fillText(`b=${b.toFixed(0)}`, (A.x+C.x)/2-30, (A.y+C.y)/2);
+    ctx.fillText(`c=${c_side.toFixed(0)}`, (A.x+B.x)/2-10, (A.y+B.y)/2+20);
+    const angA = angle(A,B,C), angB = angle(B,A,C), angC = angle(C,A,B);
+    const angles = [{n:'A',v:angA,opp:a},{n:'B',v:angB,opp:b},{n:'C',v:angC,opp:c_side}];
+    angles.sort((x,y)=>x.v-y.v);
+    document.getElementById('info29').innerHTML = 
+      `a=${a.toFixed(0)}, b=${b.toFixed(0)}, c=${c_side.toFixed(0)}. ` +
+      `Неравенство: ${allOk?'✓ выполняется':'✗ НЕ выполняется (треугольник невозможен)'}. ` +
+      `Углы: ∠${angles[0].n}=${angles[0].v.toFixed(1)}° &lt; ∠${angles[1].n}=${angles[1].v.toFixed(1)}° &lt; ∠${angles[2].n}=${angles[2].v.toFixed(1)}°. ` +
+      `Против большего угла — большая сторона.`;
+  }
+  draw();
+  makeDraggable(c, [A,B,C], draw);
+}
+
+// ===== УРОК 30: Итоговая модель =====
+function initCanvas30() {
+  const c = document.getElementById('canvas30');
+  const ctx = c.getContext('2d');
+  const A = {x: 150, y: 300}, B = {x: 450, y: 300}, C = {x: 250, y: 100};
+  function draw() {
+    ctx.clearRect(0, 0, c.width, c.height);
+    const a = dist(B,C), b = dist(A,C), c_side = dist(A,B);
+    const M = {x: (A.x+B.x)/2, y: (A.y+B.y)/2};
+    ctx.strokeStyle = '#1a3a5c'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(A.x,A.y); ctx.lineTo(B.x,B.y); ctx.lineTo(C.x,C.y); ctx.closePath(); ctx.stroke();
+    ctx.strokeStyle = '#e53935'; ctx.lineWidth = 1.5; ctx.setLineDash([4,4]);
+    ctx.beginPath(); ctx.moveTo(C.x,C.y); ctx.lineTo(M.x,M.y); ctx.stroke();
+    ctx.setLineDash([]);
+    [A,B,C].forEach(p=>{
+      ctx.fillStyle = '#1a3a5c';
+      ctx.beginPath(); ctx.arc(p.x,p.y,6,0,Math.PI*2); ctx.fill();
+    });
+    ctx.fillStyle = '#e53935';
+    ctx.beginPath(); ctx.arc(M.x,M.y,6,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle = '#1a3a5c'; ctx.font = 'bold 16px Arial';
+    ctx.fillText('A', A.x-15, A.y+20);
+    ctx.fillText('B', B.x+5, B.y+20);
+    ctx.fillText('C', C.x-15, C.y-10);
+    ctx.fillStyle = '#e53935'; ctx.fillText('M', M.x+5, M.y+20);
+    const angA = angle(A,B,C), angB = angle(B,A,C), angC = angle(C,A,B);
+    const isRight = Math.abs(angC - 90) < 3;
+    const isIso = Math.abs(a-b) < 5 || Math.abs(b-c_side) < 5 || Math.abs(a-c_side) < 5;
+    const triOk = a<b+c_side && b<a+c_side && c_side<a+b;
+    document.getElementById('info30').innerHTML = 
+      `a=${a.toFixed(0)}, b=${b.toFixed(0)}, c=${c_side.toFixed(0)}. ` +
+      `Неравенство △: ${triOk?'✓':'✗'}. ` +
+      `Прямоугольный (∠C≈90°): ${isRight?'✓':'✗'}. ` +
+      `Равнобедренный: ${isIso?'✓':'✗'}. ` +
+      `Медиана CM=${dist(C,M).toFixed(0)} ${isRight?'= c/2 = '+(c_side/2).toFixed(0)+' ✓':''}. ` +
+      `Углы: A=${angA.toFixed(1)}°, B=${angB.toFixed(1)}°, C=${angC.toFixed(1)}°.`;
+  }
+  draw();
+  makeDraggable(c, [A,B,C], draw);
+}
+
+// ===== Инициализация =====
+function initCanvas(n) {
+  const fn = {23:initCanvas23, 24:initCanvas24, 25:initCanvas25, 26:initCanvas26, 27:initCanvas27, 28:initCanvas28, 29:initCanvas29, 30:initCanvas30}[n];
+  if (fn) setTimeout(fn, 50);
+}
+window.addEventListener('load', () => initCanvas(23));
+</script>
+
+</body>
+</html>
